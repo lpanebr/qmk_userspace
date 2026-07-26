@@ -49,8 +49,9 @@ enum layer_number {
   _NUM,
   _MUS,
   _NAV,
-  _NUM2,
+  _EXTRA,
   _FUNC,
+  _FUNC2,
   _EDIT,
   _SNIPS
 };
@@ -72,22 +73,29 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [_NAV] = LAYOUT(
         KC_ESC,            C(S(KC_PGUP)), C(KC_PGUP), C(KC_PGDN), C(S(KC_PGDN)),     BR_CIRC, BR_QUOT, BR_DQUO, BR_DLR,  _______,
-        LT(_NUM2,KC_ESC),  KC_LALT,       KC_LCTL,    KC_LSFT,    KC_TAB,            KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_BSPC,
-        LT(_NUM2,KC_ESC),  MS_WHLL,       MS_WHLU,    MS_WHLD,    MS_WHLR,           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_DEL,
+        LT(_EXTRA,KC_ESC), KC_LALT,       KC_LCTL,    KC_LSFT,    KC_TAB,            KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_BSPC,
+        LT(_EXTRA,KC_ESC), MS_WHLL,       MS_WHLU,    MS_WHLD,    MS_WHLR,           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_DEL,
                                                                   XXXXXXX,           XXXXXXX,
                                                 _______, _______, _______,           _______, MO(_EDIT), _______),
 
-    [_NUM2] = LAYOUT(
+    [_EXTRA] = LAYOUT(
         KC_ESC,         BR_LCBR,         BR_LBRC,         BR_LPRN,         BR_EXLM,        BR_GRV,  KC_7,         KC_8,         KC_9,         _______,
         KC_PSLS,        LALT_T(KC_PAST), LCTL_T(KC_PMNS), LSFT_T(KC_PPLS), KC_PEQL,        BR_ACUT, RSFT_T(KC_4), RCTL_T(KC_5), RALT_T(KC_6), KC_BSPC,
         BR_BSLS,        BR_RCBR,         BR_RBRC,         BR_RPRN,         BR_AMPR,        KC_0,    KC_1,         KC_2,   KC_3,   KC_DEL,
                                                                            XXXXXXX,        XXXXXXX,
-                                                        _______, MO(_EDIT), KC_ENT,        _______, MO(_FUNC), MO(_FUNC)),
+                                                        _______, MO(_EDIT), KC_ENT,        _______, MO(_FUNC), MO(_FUNC2)),
 
     [_FUNC] = LAYOUT(
         KC_ESC,  _______, _______, _______, _______,      KC_F12, KC_F7, KC_F8, KC_F9, KC_APP,
         _______, _______, KC_BRID, KC_BRIU, _______,      KC_F11, KC_F4, KC_F5, KC_F6, KC_BSPC,
         _______, _______, _______, _______, _______,      KC_F10, KC_F1, KC_F2, KC_F3, KC_DEL,
+                                            XXXXXXX,      XXXXXXX,
+                          _______, _______, KC_ENT,       _______, _______, _______),
+
+    [_FUNC2] = LAYOUT(
+        KC_ESC,  _______, _______, _______, _______,      KC_F24, KC_F19, KC_F20, KC_F21, KC_APP,
+        _______, _______, _______, _______, _______,      KC_F23, KC_F16, KC_F17, KC_F18, KC_BSPC,
+        _______, _______, _______, _______, _______,      KC_F22, KC_F13, KC_F14, KC_F15, KC_DEL,
                                             XXXXXXX,      XXXXXXX,
                           _______, _______, KC_ENT,       _______, _______, _______),
 
@@ -255,6 +263,7 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     case RGUI_T(KC_ENT):
     case LT(_NUM,KC_SPC):
     case MO(_FUNC):
+    case MO(_FUNC2):
       return 300;
     default:
       return TAPPING_TERM;
