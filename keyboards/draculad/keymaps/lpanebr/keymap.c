@@ -57,68 +57,176 @@ enum layer_number {
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [_BASE] =  LAYOUT(
-        KC_Q, KC_W,          KC_E,            KC_R,         KC_T,        KC_Y,  KC_U,          LT(0,KC_I),    KC_O,          KC_P,
-        KC_A, LALT_T(KC_S),  LCTL_T(KC_D),    LSFT_T(KC_F), KC_G,        KC_H,  RSFT_T(KC_J),  RCTL_T(KC_K),  RALT_T(KC_L),  BR_TILD,
-        KC_Z, KC_X,          KC_C,            KC_V,         KC_B,        KC_N,  KC_M,          KC_COMM,       KC_DOT,        LT(0,BR_SLSH),
-                                                         XXXXXXX,        XXXXXXX,
-                              KC_LGUI, LT(_NAV,KC_SPC), MO(_MUS),        RGUI_T(KC_ENT), LT(_NUM,KC_SPC), KC_HYPR),
+//    ┌───┬───────────┬───────────┬───────────────┬──────────┐   ┌─────────────┬───────────────┬───────────┬───────────┬────────────────┐
+//    │ q │     w     │     e     │       r       │    t     │   │      y      │       u       │ LT(0, i)  │     o     │       p        │
+//    ├───┼───────────┼───────────┼───────────────┼──────────┤   ├─────────────┼───────────────┼───────────┼───────────┼────────────────┤
+//    │ a │ LALT_T(s) │ LCTL_T(d) │   LSFT_T(f)   │    g     │   │      h      │   RSFT_T(j)   │ RCTL_T(k) │ RALT_T(l) │    BR_TILD     │
+//    ├───┼───────────┼───────────┼───────────────┼──────────┤   ├─────────────┼───────────────┼───────────┼───────────┼────────────────┤
+//    │ z │     x     │     c     │       v       │    b     │   │      n      │       m       │     ,     │     .     │ LT(0, BR_SLSH) │
+//    └───┴───────────┴───────────┴───────────────┼──────────┤   ├─────────────┼───────────────┴───────────┴───────────┴────────────────┘
+//                                                │    no    │   │     no      │
+//                    ┌───────────┬───────────────┼──────────┤   ├─────────────┼───────────────┬───────────┐
+//                    │   lgui    │ LT(_NAV, spc) │ MO(_MUS) │   │ RGUI_T(ent) │ LT(_NUM, spc) │ csag-none │
+//                    └───────────┴───────────────┴──────────┘   └─────────────┴───────────────┴───────────┘
+[_BASE] = LAYOUT(
+  KC_Q , KC_W         , KC_E         , KC_R             , KC_T     ,     KC_Y           , KC_U             , LT(0, KC_I)  , KC_O         , KC_P          ,
+  KC_A , LALT_T(KC_S) , LCTL_T(KC_D) , LSFT_T(KC_F)     , KC_G     ,     KC_H           , RSFT_T(KC_J)     , RCTL_T(KC_K) , RALT_T(KC_L) , BR_TILD       ,
+  KC_Z , KC_X         , KC_C         , KC_V             , KC_B     ,     KC_N           , KC_M             , KC_COMM      , KC_DOT       , LT(0, BR_SLSH),
+                                                          XXXXXXX  ,     XXXXXXX                                                                         ,
+                        KC_LGUI      , LT(_NAV, KC_SPC) , MO(_MUS) ,     RGUI_T(KC_ENT) , LT(_NUM, KC_SPC) , KC_HYPR
+),
 
-    [_NUM] = LAYOUT(
-        KC_ESC,         XXXXXXX,         _______,         XXXXXXX,         XXXXXXX,        BR_GRV,  KC_7,         KC_8,         KC_9,         KC_MINS,
-        _______,        LALT_T(KC_PAST), LCTL_T(KC_PMNS), LSFT_T(KC_PPLS), KC_PEQL,        BR_ACUT, RSFT_T(KC_4), RCTL_T(KC_5), RALT_T(KC_6), KC_BSPC,
-        BR_BSLS,        XXXXXXX,         BR_CCED,         XXXXXXX,         XXXXXXX,        KC_0,    KC_1,         KC_2,   KC_3,   KC_DEL,
-                                                                           XXXXXXX,        XXXXXXX,
-                                                        _______, MO(_EDIT), KC_ENT,        _______, _______,  _______),
+//    ┌─────────┬──────────────┬──────────────┬──────────────┬──────┐   ┌─────────┬───────────┬───────────┬───────────┬──────┐
+//    │   esc   │      no      │              │      no      │  no  │   │ BR_GRV  │     7     │     8     │     9     │  -   │
+//    ├─────────┼──────────────┼──────────────┼──────────────┼──────┤   ├─────────┼───────────┼───────────┼───────────┼──────┤
+//    │         │ LALT_T(kp_*) │ LCTL_T(kp_-) │ LSFT_T(kp_+) │ kp_= │   │ BR_ACUT │ RSFT_T(4) │ RCTL_T(5) │ RALT_T(6) │ bspc │
+//    ├─────────┼──────────────┼──────────────┼──────────────┼──────┤   ├─────────┼───────────┼───────────┼───────────┼──────┤
+//    │ BR_BSLS │      no      │   BR_CCED    │      no      │  no  │   │    0    │     1     │     2     │     3     │ del  │
+//    └─────────┴──────────────┴──────────────┴──────────────┼──────┤   ├─────────┼───────────┴───────────┴───────────┴──────┘
+//                                                           │  no  │   │   no    │
+//                             ┌──────────────┬──────────────┼──────┤   ├─────────┼───────────┬───────────┐
+//                             │              │  MO(_EDIT)   │ ent  │   │         │           │           │
+//                             └──────────────┴──────────────┴──────┘   └─────────┴───────────┴───────────┘
+[_NUM] = LAYOUT(
+  KC_ESC  , XXXXXXX         , _______         , XXXXXXX         , XXXXXXX ,     BR_GRV  , KC_7         , KC_8         , KC_9         , KC_MINS,
+  _______ , LALT_T(KC_PAST) , LCTL_T(KC_PMNS) , LSFT_T(KC_PPLS) , KC_PEQL ,     BR_ACUT , RSFT_T(KC_4) , RCTL_T(KC_5) , RALT_T(KC_6) , KC_BSPC,
+  BR_BSLS , XXXXXXX         , BR_CCED         , XXXXXXX         , XXXXXXX ,     KC_0    , KC_1         , KC_2         , KC_3         , KC_DEL ,
+                                                                  XXXXXXX ,     XXXXXXX                                                       ,
+                              _______         , MO(_EDIT)       , KC_ENT  ,     _______ , _______      , _______
+),
 
-    [_NAV] = LAYOUT(
-        KC_ESC,            C(S(KC_PGUP)), C(KC_PGUP), C(KC_PGDN), C(S(KC_PGDN)),     BR_CIRC, BR_QUOT, BR_DQUO, BR_DLR,  _______,
-        LT(_EXTRA,KC_ESC), KC_LALT,       KC_LCTL,    KC_LSFT,    KC_TAB,            KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_BSPC,
-        LT(_EXTRA,KC_ESC), MS_WHLL,       MS_WHLU,    MS_WHLD,    MS_WHLR,           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_DEL,
-                                                                  XXXXXXX,           XXXXXXX,
-                                                _______, _______, _______,           _______, MO(_EDIT), _______),
+//    ┌─────────────────┬────────────┬─────────┬─────────┬────────────┐   ┌─────────┬───────────┬─────────┬────────┬──────┐
+//    │       esc       │ C(S(pgup)) │ C(pgup) │ C(pgdn) │ C(S(pgdn)) │   │ BR_CIRC │  BR_QUOT  │ BR_DQUO │ BR_DLR │      │
+//    ├─────────────────┼────────────┼─────────┼─────────┼────────────┤   ├─────────┼───────────┼─────────┼────────┼──────┤
+//    │ LT(_EXTRA, esc) │    lalt    │  lctl   │  lsft   │    tab     │   │  left   │   down    │   up    │  rght  │ bspc │
+//    ├─────────────────┼────────────┼─────────┼─────────┼────────────┤   ├─────────┼───────────┼─────────┼────────┼──────┤
+//    │ LT(_EXTRA, esc) │  MS_WHLL   │ MS_WHLU │ MS_WHLD │  MS_WHLR   │   │  home   │   pgdn    │  pgup   │  end   │ del  │
+//    └─────────────────┴────────────┴─────────┴─────────┼────────────┤   ├─────────┼───────────┴─────────┴────────┴──────┘
+//                                                       │     no     │   │   no    │
+//                                   ┌─────────┬─────────┼────────────┤   ├─────────┼───────────┬─────────┐
+//                                   │         │         │            │   │         │ MO(_EDIT) │         │
+//                                   └─────────┴─────────┴────────────┘   └─────────┴───────────┴─────────┘
+[_NAV] = LAYOUT(
+  KC_ESC             , C(S(KC_PGUP)) , C(KC_PGUP) , C(KC_PGDN) , C(S(KC_PGDN)) ,     BR_CIRC , BR_QUOT   , BR_DQUO , BR_DLR  , _______,
+  LT(_EXTRA, KC_ESC) , KC_LALT       , KC_LCTL    , KC_LSFT    , KC_TAB        ,     KC_LEFT , KC_DOWN   , KC_UP   , KC_RGHT , KC_BSPC,
+  LT(_EXTRA, KC_ESC) , MS_WHLL       , MS_WHLU    , MS_WHLD    , MS_WHLR       ,     KC_HOME , KC_PGDN   , KC_PGUP , KC_END  , KC_DEL ,
+                                                                 XXXXXXX       ,     XXXXXXX                                          ,
+                                       _______    , _______    , _______       ,     _______ , MO(_EDIT) , _______
+),
 
-    [_EXTRA] = LAYOUT(
-        KC_ESC,         BR_LCBR,         BR_LBRC,         BR_LPRN,         BR_EXLM,        BR_GRV,  KC_7,         KC_8,         KC_9,         _______,
-        KC_PSLS,        LALT_T(KC_PAST), LCTL_T(KC_PMNS), LSFT_T(KC_PPLS), KC_PEQL,        BR_ACUT, RSFT_T(KC_4), RCTL_T(KC_5), RALT_T(KC_6), KC_BSPC,
-        BR_BSLS,        BR_RCBR,         BR_RBRC,         BR_RPRN,         BR_AMPR,        KC_0,    KC_1,         KC_2,   KC_3,   KC_DEL,
-                                                                           XXXXXXX,        XXXXXXX,
-                                                        _______, MO(_EDIT), KC_ENT,        _______, MO(_FUNC), MO(_FUNC2)),
+//    ┌─────────┬──────────────┬──────────────┬──────────────┬─────────┐   ┌─────────┬───────────┬────────────┬───────────┬──────┐
+//    │   esc   │   BR_LCBR    │   BR_LBRC    │   BR_LPRN    │ BR_EXLM │   │ BR_GRV  │     7     │     8      │     9     │      │
+//    ├─────────┼──────────────┼──────────────┼──────────────┼─────────┤   ├─────────┼───────────┼────────────┼───────────┼──────┤
+//    │  kp_/   │ LALT_T(kp_*) │ LCTL_T(kp_-) │ LSFT_T(kp_+) │  kp_=   │   │ BR_ACUT │ RSFT_T(4) │ RCTL_T(5)  │ RALT_T(6) │ bspc │
+//    ├─────────┼──────────────┼──────────────┼──────────────┼─────────┤   ├─────────┼───────────┼────────────┼───────────┼──────┤
+//    │ BR_BSLS │   BR_RCBR    │   BR_RBRC    │   BR_RPRN    │ BR_AMPR │   │    0    │     1     │     2      │     3     │ del  │
+//    └─────────┴──────────────┴──────────────┴──────────────┼─────────┤   ├─────────┼───────────┴────────────┴───────────┴──────┘
+//                                                           │   no    │   │   no    │
+//                             ┌──────────────┬──────────────┼─────────┤   ├─────────┼───────────┬────────────┐
+//                             │              │  MO(_EDIT)   │   ent   │   │         │ MO(_FUNC) │ MO(_FUNC2) │
+//                             └──────────────┴──────────────┴─────────┘   └─────────┴───────────┴────────────┘
+[_EXTRA] = LAYOUT(
+  KC_ESC  , BR_LCBR         , BR_LBRC         , BR_LPRN         , BR_EXLM ,     BR_GRV  , KC_7         , KC_8         , KC_9         , _______,
+  KC_PSLS , LALT_T(KC_PAST) , LCTL_T(KC_PMNS) , LSFT_T(KC_PPLS) , KC_PEQL ,     BR_ACUT , RSFT_T(KC_4) , RCTL_T(KC_5) , RALT_T(KC_6) , KC_BSPC,
+  BR_BSLS , BR_RCBR         , BR_RBRC         , BR_RPRN         , BR_AMPR ,     KC_0    , KC_1         , KC_2         , KC_3         , KC_DEL ,
+                                                                  XXXXXXX ,     XXXXXXX                                                       ,
+                              _______         , MO(_EDIT)       , KC_ENT  ,     _______ , MO(_FUNC)    , MO(_FUNC2)
+),
 
-    [_FUNC] = LAYOUT(
-        KC_ESC,  _______, _______, _______, _______,      KC_F12, KC_F7, KC_F8, KC_F9, QK_BOOT,
-        _______, _______, KC_BRID, KC_BRIU, _______,      KC_F11, KC_F4, KC_F5, KC_F6, KC_BSPC,
-        _______, _______, _______, _______, _______,      KC_F10, KC_F1, KC_F2, KC_F3, KC_DEL,
-                                            XXXXXXX,      XXXXXXX,
-                          _______, _______, KC_ENT,       _______, _______, _______),
+//    ┌─────┬─────┬──────┬──────┬──────┐   ┌─────┬─────┬─────┬────┬─────────┐
+//    │ esc │     │ bRID │ bRIU │ pscr │   │ f12 │ f7  │ f8  │ f9 │ QK_BOOT │
+//    ├─────┼─────┼──────┼──────┼──────┤   ├─────┼─────┼─────┼────┼─────────┤
+//    │     │     │ vold │ volu │ mute │   │ f11 │ f4  │ f5  │ f6 │  bspc   │
+//    ├─────┼─────┼──────┼──────┼──────┤   ├─────┼─────┼─────┼────┼─────────┤
+//    │     │     │ mprv │ mnxt │ mply │   │ f10 │ f1  │ f2  │ f3 │   del   │
+//    └─────┴─────┴──────┴──────┼──────┤   ├─────┼─────┴─────┴────┴─────────┘
+//                              │  no  │   │ no  │
+//                ┌──────┬──────┼──────┤   ├─────┼─────┬─────┐
+//                │      │      │ ent  │   │     │     │     │
+//                └──────┴──────┴──────┘   └─────┴─────┴─────┘
+[_FUNC] = LAYOUT(
+  KC_ESC  , _______ , KC_BRID , KC_BRIU , KC_PSCR ,     KC_F12  , KC_F7   , KC_F8   , KC_F9 , QK_BOOT,
+  _______ , _______ , KC_VOLD , KC_VOLU , KC_MUTE ,     KC_F11  , KC_F4   , KC_F5   , KC_F6 , KC_BSPC,
+  _______ , _______ , KC_MPRV , KC_MNXT , KC_MPLY ,     KC_F10  , KC_F1   , KC_F2   , KC_F3 , KC_DEL ,
+                                          XXXXXXX ,     XXXXXXX                                      ,
+                      _______ , _______ , KC_ENT  ,     _______ , _______ , _______
+),
 
-    [_FUNC2] = LAYOUT(
-        KC_ESC,  _______, UG_SPDD, UG_SPDU, _______,      KC_F24, KC_F19, KC_F20, KC_F21, QK_BOOT,
-        _______, _______, UG_HUED, UG_HUEU, _______,      KC_F23, KC_F16, KC_F17, KC_F18, KC_BSPC,
-        _______, _______, UG_PREV, UG_NEXT, _______,      KC_F22, KC_F13, KC_F14, KC_F15, KC_DEL,
-                                            XXXXXXX,      XXXXXXX,
-                          _______, _______, KC_ENT,       _______, _______, _______),
+//    ┌─────┬─────┬─────────┬─────────┬──────┐   ┌─────┬─────┬─────┬─────┬─────────┐
+//    │ esc │     │ UG_SPDD │ UG_SPDU │ comp │   │ f24 │ f19 │ f20 │ f21 │ QK_BOOT │
+//    ├─────┼─────┼─────────┼─────────┼──────┤   ├─────┼─────┼─────┼─────┼─────────┤
+//    │     │     │ UG_HUED │ UG_HUEU │ calc │   │ f23 │ f16 │ f17 │ f18 │  bspc   │
+//    ├─────┼─────┼─────────┼─────────┼──────┤   ├─────┼─────┼─────┼─────┼─────────┤
+//    │     │     │ UG_PREV │ UG_NEXT │ mjct │   │ f22 │ f13 │ f14 │ f15 │   del   │
+//    └─────┴─────┴─────────┴─────────┼──────┤   ├─────┼─────┴─────┴─────┴─────────┘
+//                                    │  no  │   │ no  │
+//                ┌─────────┬─────────┼──────┤   ├─────┼─────┬─────┐
+//                │         │         │ ent  │   │     │     │     │
+//                └─────────┴─────────┴──────┘   └─────┴─────┴─────┘
+[_FUNC2] = LAYOUT(
+  KC_ESC  , _______ , UG_SPDD , UG_SPDU , KC_MYCM ,     KC_F24  , KC_F19  , KC_F20  , KC_F21 , QK_BOOT,
+  _______ , _______ , UG_HUED , UG_HUEU , KC_CALC ,     KC_F23  , KC_F16  , KC_F17  , KC_F18 , KC_BSPC,
+  _______ , _______ , UG_PREV , UG_NEXT , KC_EJCT ,     KC_F22  , KC_F13  , KC_F14  , KC_F15 , KC_DEL ,
+                                          XXXXXXX ,     XXXXXXX                                       ,
+                      _______ , _______ , KC_ENT  ,     _______ , _______ , _______
+),
 
-    [_MUS] = LAYOUT(
-        KC_ESC,  MS_LEFT, MS_ACL1, MS_ACL0, MS_RGHT,                       MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______,
-        KC_LALT, MS_BTN2, MS_BTN3, MS_BTN1, KC_TAB,                        MS_LEFT, MS_DOWN, MS_UP, MS_RGHT, KC_BSPC,
-        KC_LSFT, KC_WBAK, LCTL(LSFT(KC_TAB)), LCTL(KC_TAB), KC_WFWD,       MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, KC_DEL,
-                                            XXXXXXX,                       XXXXXXX,
-                          _______, _______, _______,                       KC_ENT, _______, _______),
+//    ┌──────┬──────────┬─────────────────┬───────────┬─────────────┐   ┌─────────┬─────────┬─────────┬─────────┬──────┐
+//    │ esc  │ MS_LEFT  │     MS_ACL1     │  MS_ACL0  │   MS_RGHT   │   │ MS_WHLL │ MS_WHLD │ MS_WHLU │ MS_WHLR │      │
+//    ├──────┼──────────┼─────────────────┼───────────┼─────────────┤   ├─────────┼─────────┼─────────┼─────────┼──────┤
+//    │ lalt │ MS_BTN2  │     MS_BTN3     │  MS_BTN1  │     tab     │   │ MS_LEFT │ MS_DOWN │  MS_UP  │ MS_RGHT │ bspc │
+//    ├──────┼──────────┼─────────────────┼───────────┼─────────────┤   ├─────────┼─────────┼─────────┼─────────┼──────┤
+//    │ lsft │ www_back │ LCTL(LSFT(tab)) │ LCTL(tab) │ www_forward │   │ MS_WHLL │ MS_WHLD │ MS_WHLU │ MS_WHLR │ del  │
+//    └──────┴──────────┴─────────────────┴───────────┼─────────────┤   ├─────────┼─────────┴─────────┴─────────┴──────┘
+//                                                    │     no      │   │   no    │
+//                      ┌─────────────────┬───────────┼─────────────┤   ├─────────┼─────────┬─────────┐
+//                      │                 │           │             │   │   ent   │         │         │
+//                      └─────────────────┴───────────┴─────────────┘   └─────────┴─────────┴─────────┘
+[_MUS] = LAYOUT(
+  KC_ESC  , MS_LEFT , MS_ACL1            , MS_ACL0      , MS_RGHT ,     MS_WHLL , MS_WHLD , MS_WHLU , MS_WHLR , _______,
+  KC_LALT , MS_BTN2 , MS_BTN3            , MS_BTN1      , KC_TAB  ,     MS_LEFT , MS_DOWN , MS_UP   , MS_RGHT , KC_BSPC,
+  KC_LSFT , KC_WBAK , LCTL(LSFT(KC_TAB)) , LCTL(KC_TAB) , KC_WFWD ,     MS_WHLL , MS_WHLD , MS_WHLU , MS_WHLR , KC_DEL ,
+                                                          XXXXXXX ,     XXXXXXX                                        ,
+                      _______            , _______      , _______ ,     KC_ENT  , _______ , _______
+),
 
-    [_EDIT] = LAYOUT(
-        KC_ESC,         BR_LCBR,         BR_LBRC,         BR_LPRN,         BR_EXLM,     XXXXXXX, BR_QUOT, BR_DQUO, BR_DLR,  XXXXXXX,
-        KC_PSLS,        LALT_T(KC_PAST), LCTL_T(KC_PMNS), LSFT_T(KC_PPLS), KC_PEQL,     KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_BSPC,
-        BR_BSLS,        BR_RCBR,         BR_RBRC,         BR_RPRN,         BR_AMPR,     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_DEL,
-                                                                           XXXXXXX,     XXXXXXX,
-                                                         _______, _______, _______,     _______, _______, _______),
+//    ┌─────────┬──────────────┬──────────────┬──────────────┬─────────┐   ┌──────┬─────────┬─────────┬────────┬──────┐
+//    │   esc   │   BR_LCBR    │   BR_LBRC    │   BR_LPRN    │ BR_EXLM │   │  no  │ BR_QUOT │ BR_DQUO │ BR_DLR │  no  │
+//    ├─────────┼──────────────┼──────────────┼──────────────┼─────────┤   ├──────┼─────────┼─────────┼────────┼──────┤
+//    │  kp_/   │ LALT_T(kp_*) │ LCTL_T(kp_-) │ LSFT_T(kp_+) │  kp_=   │   │ left │  down   │   up    │  rght  │ bspc │
+//    ├─────────┼──────────────┼──────────────┼──────────────┼─────────┤   ├──────┼─────────┼─────────┼────────┼──────┤
+//    │ BR_BSLS │   BR_RCBR    │   BR_RBRC    │   BR_RPRN    │ BR_AMPR │   │  no  │   no    │   no    │   no   │ del  │
+//    └─────────┴──────────────┴──────────────┴──────────────┼─────────┤   ├──────┼─────────┴─────────┴────────┴──────┘
+//                                                           │   no    │   │  no  │
+//                             ┌──────────────┬──────────────┼─────────┤   ├──────┼─────────┬─────────┐
+//                             │              │              │         │   │      │         │         │
+//                             └──────────────┴──────────────┴─────────┘   └──────┴─────────┴─────────┘
+[_EDIT] = LAYOUT(
+  KC_ESC  , BR_LCBR         , BR_LBRC         , BR_LPRN         , BR_EXLM ,     XXXXXXX , BR_QUOT , BR_DQUO , BR_DLR  , XXXXXXX,
+  KC_PSLS , LALT_T(KC_PAST) , LCTL_T(KC_PMNS) , LSFT_T(KC_PPLS) , KC_PEQL ,     KC_LEFT , KC_DOWN , KC_UP   , KC_RGHT , KC_BSPC,
+  BR_BSLS , BR_RCBR         , BR_RBRC         , BR_RPRN         , BR_AMPR ,     XXXXXXX , XXXXXXX , XXXXXXX , XXXXXXX , KC_DEL ,
+                                                                  XXXXXXX ,     XXXXXXX                                        ,
+                              _______         , _______         , _______ ,     _______ , _______ , _______
+),
 
-    [_SNIPS] = LAYOUT(
-        KC_ESC,  _______, ACUT_E,  _______, _______,     _______, ACUT_U,  ACUT_I,  ACUT_O,  _______,
-        ACUT_A,  _______, _______, _______, _______,     _______, _______, _______, EMAIL,   _______,
-        _______, _______, BR_CCED, _______, _______,     _______, _______, _______, _______, _______,
-                                            XXXXXXX,     XXXXXXX,
-                          _______, _______, _______,     _______, _______, _______)
+//    ┌────────┬─────┬─────────┬─────┬─────┐   ┌─────┬────────┬────────┬────────┬─────┐
+//    │  esc   │     │ ACUT_E  │     │     │   │     │ ACUT_U │ ACUT_I │ ACUT_O │     │
+//    ├────────┼─────┼─────────┼─────┼─────┤   ├─────┼────────┼────────┼────────┼─────┤
+//    │ ACUT_A │     │         │     │     │   │     │        │        │ EMAIL  │     │
+//    ├────────┼─────┼─────────┼─────┼─────┤   ├─────┼────────┼────────┼────────┼─────┤
+//    │        │     │ BR_CCED │     │     │   │     │        │        │        │     │
+//    └────────┴─────┴─────────┴─────┼─────┤   ├─────┼────────┴────────┴────────┴─────┘
+//                                   │ no  │   │ no  │
+//                   ┌─────────┬─────┼─────┤   ├─────┼────────┬────────┐
+//                   │         │     │     │   │     │        │        │
+//                   └─────────┴─────┴─────┘   └─────┴────────┴────────┘
+[_SNIPS] = LAYOUT(
+  KC_ESC  , _______ , ACUT_E  , _______ , _______ ,     _______ , ACUT_U  , ACUT_I  , ACUT_O  , _______,
+  ACUT_A  , _______ , _______ , _______ , _______ ,     _______ , _______ , _______ , EMAIL   , _______,
+  _______ , _______ , BR_CCED , _______ , _______ ,     _______ , _______ , _______ , _______ , _______,
+                                          XXXXXXX ,     XXXXXXX                                        ,
+                      _______ , _______ , _______ ,     _______ , _______ , _______
+)
 };
 
 //LCTL_T(BR_MINS), LSFT_T(BR_PLUS) BR_SLSH
