@@ -1,0 +1,275 @@
+/*
+Copyright 2021 @mangoiv
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#include QMK_KEYBOARD_H
+#include "keymap_brazilian_abnt2.h"
+
+
+enum custom_keycodes {
+  ACUT_A = SAFE_RANGE,
+  ACUT_E,
+  ACUT_I,
+  ACUT_O,
+  ACUT_U,
+  EMAIL,
+  MY_GRV,
+  MY_ACUT,
+};
+
+// Tap Dance declarations
+enum {
+  TD_Q_ESC,
+  TD_C_CEDIL,
+  TD_QTS,
+};
+
+// Tap Dance definitions
+tap_dance_action_t tap_dance_actions[] = {
+  [TD_Q_ESC] = ACTION_TAP_DANCE_DOUBLE(KC_Q, KC_ESC),
+  [TD_C_CEDIL] = ACTION_TAP_DANCE_DOUBLE(KC_C, BR_CCED),
+  [TD_QTS] = ACTION_TAP_DANCE_DOUBLE(BR_QUOT, BR_DQUO),
+};
+
+enum layer_number {
+  _BASE,
+  _NUM,
+  _MUS,
+  _NAV,
+  _NUM2,
+  _FUNC,
+  _EDIT,
+  _SNIPS
+};
+
+const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
+    [_BASE] =  LAYOUT(
+        KC_Q, KC_W,          KC_E,            KC_R,         KC_T,        KC_Y,  KC_U,          LT(0,KC_I),    KC_O,          KC_P,
+        KC_A, LALT_T(KC_S),  LCTL_T(KC_D),    LSFT_T(KC_F), KC_G,        KC_H,  RSFT_T(KC_J),  RCTL_T(KC_K),  RALT_T(KC_L),  BR_TILD,
+        KC_Z, KC_X,          KC_C,            KC_V,         KC_B,        KC_N,  KC_M,          KC_COMM,       KC_DOT,        LT(0,BR_SLSH),
+                                                         XXXXXXX,        XXXXXXX,
+                              KC_LGUI, LT(_NAV,KC_SPC), MO(_MUS),        RGUI_T(KC_ENT), LT(_NUM,KC_SPC), KC_HYPR),
+
+    [_NUM] = LAYOUT(
+        KC_ESC,         XXXXXXX,         _______,         XXXXXXX,         XXXXXXX,        BR_GRV,  KC_7,         KC_8,         KC_9,         KC_MINS,
+        _______,        LALT_T(KC_PAST), LCTL_T(KC_PMNS), LSFT_T(KC_PPLS), KC_PEQL,        BR_ACUT, RSFT_T(KC_4), RCTL_T(KC_5), RALT_T(KC_6), KC_BSPC,
+        BR_BSLS,        XXXXXXX,         BR_CCED,         XXXXXXX,         XXXXXXX,        KC_0,    KC_1,         KC_2,   KC_3,   KC_DEL,
+                                                                           XXXXXXX,        XXXXXXX,
+                                                        _______, MO(_EDIT), KC_ENT,        _______, _______,  _______),
+
+    [_NAV] = LAYOUT(
+        KC_ESC,            C(S(KC_PGUP)), C(KC_PGUP), C(KC_PGDN), C(S(KC_PGDN)),     BR_CIRC, BR_QUOT, BR_DQUO, BR_DLR,  _______,
+        LT(_NUM2,KC_ESC),  KC_LALT,       KC_LCTL,    KC_LSFT,    KC_TAB,            KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_BSPC,
+        LT(_NUM2,KC_ESC),  MS_WHLL,       MS_WHLU,    MS_WHLD,    MS_WHLR,           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_DEL,
+                                                                  XXXXXXX,           XXXXXXX,
+                                                _______, _______, _______,           _______, MO(_EDIT), _______),
+
+    [_NUM2] = LAYOUT(
+        KC_ESC,         BR_LCBR,         BR_LBRC,         BR_LPRN,         BR_EXLM,        BR_GRV,  KC_7,         KC_8,         KC_9,         _______,
+        KC_PSLS,        LALT_T(KC_PAST), LCTL_T(KC_PMNS), LSFT_T(KC_PPLS), KC_PEQL,        BR_ACUT, RSFT_T(KC_4), RCTL_T(KC_5), RALT_T(KC_6), KC_BSPC,
+        BR_BSLS,        BR_RCBR,         BR_RBRC,         BR_RPRN,         BR_AMPR,        KC_0,    KC_1,         KC_2,   KC_3,   KC_DEL,
+                                                                           XXXXXXX,        XXXXXXX,
+                                                        _______, MO(_EDIT), KC_ENT,        _______, MO(_FUNC), MO(_FUNC)),
+
+    [_FUNC] = LAYOUT(
+        KC_ESC,  _______, _______, _______, _______,      KC_F12, KC_F7, KC_F8, KC_F9, KC_APP,
+        _______, _______, KC_BRID, KC_BRIU, _______,      KC_F11, KC_F4, KC_F5, KC_F6, KC_BSPC,
+        _______, _______, _______, _______, _______,      KC_F10, KC_F1, KC_F2, KC_F3, KC_DEL,
+                                            XXXXXXX,      XXXXXXX,
+                          _______, _______, KC_ENT,       _______, _______, _______),
+
+    [_MUS] = LAYOUT(
+        KC_ESC,  MS_LEFT, MS_ACL1, MS_ACL0, MS_RGHT,                       MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______,
+        KC_LALT, MS_BTN2, MS_BTN3, MS_BTN1, KC_TAB,                        MS_LEFT, MS_DOWN, MS_UP, MS_RGHT, KC_BSPC,
+        KC_LSFT, KC_WBAK, LCTL(LSFT(KC_TAB)), LCTL(KC_TAB), KC_WFWD,       MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, KC_DEL,
+                                            XXXXXXX,                       XXXXXXX,
+                          _______, _______, _______,                       KC_ENT, _______, _______),
+
+    [_EDIT] = LAYOUT(
+        KC_ESC,         BR_LCBR,         BR_LBRC,         BR_LPRN,         BR_EXLM,     XXXXXXX, BR_QUOT, BR_DQUO, BR_DLR,  XXXXXXX,
+        KC_PSLS,        LALT_T(KC_PAST), LCTL_T(KC_PMNS), LSFT_T(KC_PPLS), KC_PEQL,     KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_BSPC,
+        BR_BSLS,        BR_RCBR,         BR_RBRC,         BR_RPRN,         BR_AMPR,     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_DEL,
+                                                                           XXXXXXX,     XXXXXXX,
+                                                         _______, _______, _______,     _______, _______, _______),
+
+    [_SNIPS] = LAYOUT(
+        KC_ESC,  _______, ACUT_E,  _______, _______,     _______, ACUT_U,  ACUT_I,  ACUT_O,  _______,
+        ACUT_A,  _______, _______, _______, _______,     _______, _______, _______, EMAIL,   _______,
+        _______, _______, BR_CCED, _______, _______,     _______, _______, _______, _______, _______,
+                                            XXXXXXX,     XXXXXXX,
+                          _______, _______, _______,     _______, _______, _______)
+};
+
+//LCTL_T(BR_MINS), LSFT_T(BR_PLUS) BR_SLSH
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+  switch (keycode) {
+    case LALT_T(BR_ASTR):
+      if (record->tap.count && record->event.pressed) {
+        tap_code16(BR_ASTR);
+        return false;
+      }
+      break;
+    case LCTL_T(BR_MINS):
+      if (record->tap.count && record->event.pressed) {
+        tap_code16(BR_MINS);
+        return false;
+      }
+      break;
+    case LSFT_T(BR_PLUS):
+      if (record->tap.count && record->event.pressed) {
+        tap_code16(BR_PLUS);
+        return false;
+      }
+      break;
+    case LT(0,KC_V):
+      if (!record->tap.count && record->event.pressed) {
+        tap_code16(C(KC_V));
+        return false;
+      }
+      return true;
+    case LT(0,BR_SLSH):
+      if (!record->tap.count && record->event.pressed) {
+        tap_code16(BR_SCLN);
+        return false;
+      }
+      return true;
+    case LT(0,KC_I): // Ins when holding I
+      if (!record->tap.count && record->event.pressed) {
+        tap_code16(KC_INS);
+        return false;
+      }
+      return true;
+    case ACUT_A:
+      if (record->event.pressed) {
+        if (get_mods() & MOD_MASK_SHIFT) {
+          del_mods(MOD_MASK_SHIFT);
+          tap_code16(KC_LBRC);
+          tap_code16(S(KC_A));
+        } else {
+          tap_code16(BR_ACUT);
+          tap_code16(KC_A);
+        }
+      }
+      break;
+    case ACUT_E:
+      if (record->event.pressed) {
+        if (get_mods() & MOD_MASK_SHIFT) {
+          del_mods(MOD_MASK_SHIFT);
+          tap_code16(KC_LBRC);
+          tap_code16(S(KC_E));
+        } else {
+          tap_code16(BR_ACUT);
+          tap_code16(KC_E);
+        }
+      }
+      break;
+    case ACUT_I:
+      if (record->event.pressed) {
+        if (get_mods() & MOD_MASK_SHIFT) {
+          del_mods(MOD_MASK_SHIFT);
+          tap_code16(KC_LBRC);
+          tap_code16(S(KC_I));
+        } else {
+          tap_code16(BR_ACUT);
+          tap_code16(KC_I);
+        }
+      }
+      break;
+    case ACUT_O:
+      if (record->event.pressed) {
+        if (get_mods() & MOD_MASK_SHIFT) {
+          del_mods(MOD_MASK_SHIFT);
+          tap_code16(KC_LBRC);
+          tap_code16(S(KC_O));
+        } else {
+          tap_code16(BR_ACUT);
+          tap_code16(KC_O);
+        }
+      }
+      break;
+    case ACUT_U:
+      if (record->event.pressed) {
+        if (get_mods() & MOD_MASK_SHIFT) {
+          del_mods(MOD_MASK_SHIFT);
+          tap_code16(KC_LBRC);
+          tap_code16(S(KC_U));
+        } else {
+          tap_code16(BR_ACUT);
+          tap_code16(KC_U);
+        }
+      }
+      break;
+    case EMAIL:
+      if (record->event.pressed) {
+        SEND_STRING("luciano@editoracubo.com.br");
+      }
+      break;
+    case MY_ACUT:
+      if (record->event.pressed) {
+        tap_code16(BR_ACUT);
+      }
+      break;
+    case MY_GRV:
+      if (record->event.pressed) {
+        tap_code16(BR_GRV);
+      }
+      break;
+  }
+  return true;
+}
+
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+  switch (keycode) {
+    case LT(0,BR_SLSH):
+        return 85;
+    case LT(0,KC_I):
+    case RALT_T(KC_6):
+    case MY_ACUT:
+
+    // Left hand
+    case LSFT_T(KC_F):
+    case LCTL_T(KC_D):
+    case LALT_T(KC_S):
+
+    case LT(_NAV,KC_SPC):
+    case LT(_MUS,KC_TAB):
+
+    // Right hand
+    case RSFT_T(KC_J):
+    case RCTL_T(KC_K):
+    case RALT_T(KC_L):
+
+    case RGUI_T(KC_ENT):
+    case LT(_NUM,KC_SPC):
+    case MO(_FUNC):
+      return 300;
+    default:
+      return TAPPING_TERM;
+  }
+}
+
+const uint16_t PROGMEM snips_combo[] = {RSFT_T(KC_J), RCTL_T(KC_K), RALT_T(KC_L), COMBO_END};
+const uint16_t PROGMEM bracut_combo[] = {RGUI_T(KC_ENT), KC_H, COMBO_END};
+const uint16_t PROGMEM bracut2_combo[] = {LT(_NUM,KC_SPC), KC_H, COMBO_END};
+const uint16_t PROGMEM brgrv_combo[] = {RGUI_T(KC_ENT), KC_Y, COMBO_END};
+const uint16_t PROGMEM brgrv2_combo[] = {LT(_NUM,KC_SPC), KC_Y, COMBO_END};
+combo_t key_combos[COMBO_COUNT] = {
+  COMBO(snips_combo, OSL(_SNIPS)),
+  COMBO(bracut_combo, BR_ACUT),
+  COMBO(bracut2_combo, BR_ACUT),
+  COMBO(brgrv_combo, BR_GRV),
+  COMBO(brgrv2_combo, BR_GRV)
+};
