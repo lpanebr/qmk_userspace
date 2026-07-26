@@ -93,9 +93,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                           _______, _______, KC_ENT,       _______, _______, _______),
 
     [_FUNC2] = LAYOUT(
-        KC_ESC,  _______, _______, _______, _______,      KC_F24, KC_F19, KC_F20, KC_F21, QK_BOOT,
-        _______, _______, _______, _______, _______,      KC_F23, KC_F16, KC_F17, KC_F18, KC_BSPC,
-        _______, _______, _______, _______, _______,      KC_F22, KC_F13, KC_F14, KC_F15, KC_DEL,
+        KC_ESC,  _______, UG_SPDD, UG_SPDU, _______,      KC_F24, KC_F19, KC_F20, KC_F21, QK_BOOT,
+        _______, _______, UG_HUED, UG_HUEU, _______,      KC_F23, KC_F16, KC_F17, KC_F18, KC_BSPC,
+        _______, _______, UG_PREV, UG_NEXT, _______,      KC_F22, KC_F13, KC_F14, KC_F15, KC_DEL,
                                             XXXXXXX,      XXXXXXX,
                           _______, _______, KC_ENT,       _______, _______, _______),
 
