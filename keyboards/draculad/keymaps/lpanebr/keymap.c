@@ -79,7 +79,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //    ┌─────────┬──────────────┬──────────────┬──────────────┬──────┐   ┌─────────┬───────────┬───────────┬───────────┬──────┐
 //    │   esc   │      no      │              │      no      │  no  │   │ BR_GRV  │     7     │     8     │     9     │  -   │
 //    ├─────────┼──────────────┼──────────────┼──────────────┼──────┤   ├─────────┼───────────┼───────────┼───────────┼──────┤
-//    │         │ LALT_T(kp_*) │ LCTL_T(kp_-) │ LSFT_T(kp_+) │ kp_= │   │ BR_ACUT │ RSFT_T(4) │ RCTL_T(5) │ RALT_T(6) │ bspc │
+//    │  caps   │ LALT_T(kp_*) │ LCTL_T(kp_-) │ LSFT_T(kp_+) │ kp_= │   │ BR_ACUT │ RSFT_T(4) │ RCTL_T(5) │ RALT_T(6) │ bspc │
 //    ├─────────┼──────────────┼──────────────┼──────────────┼──────┤   ├─────────┼───────────┼───────────┼───────────┼──────┤
 //    │ BR_BSLS │      no      │   BR_CCED    │      no      │  no  │   │    0    │     1     │     2     │     3     │ del  │
 //    └─────────┴──────────────┴──────────────┴──────────────┼──────┤   ├─────────┼───────────┴───────────┴───────────┴──────┘
@@ -89,7 +89,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //                             └──────────────┴──────────────┴──────┘   └─────────┴───────────┴───────────┘
 [_NUM] = LAYOUT(
   KC_ESC  , XXXXXXX         , _______         , XXXXXXX         , XXXXXXX ,     BR_GRV  , KC_7         , KC_8         , KC_9         , KC_MINS,
-  _______ , LALT_T(KC_PAST) , LCTL_T(KC_PMNS) , LSFT_T(KC_PPLS) , KC_PEQL ,     BR_ACUT , RSFT_T(KC_4) , RCTL_T(KC_5) , RALT_T(KC_6) , KC_BSPC,
+  KC_CAPS , LALT_T(KC_PAST) , LCTL_T(KC_PMNS) , LSFT_T(KC_PPLS) , KC_PEQL ,     BR_ACUT , RSFT_T(KC_4) , RCTL_T(KC_5) , RALT_T(KC_6) , KC_BSPC,
   BR_BSLS , XXXXXXX         , BR_CCED         , XXXXXXX         , XXXXXXX ,     KC_0    , KC_1         , KC_2         , KC_3         , KC_DEL ,
                                                                   XXXXXXX ,     XXXXXXX                                                       ,
                               _______         , MO(_EDIT)       , KC_ENT  ,     _______ , _______      , _______
