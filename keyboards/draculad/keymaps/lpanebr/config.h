@@ -12,3 +12,6 @@
 #define PERMISSIVE_HOLD
 
 #define COMBO_COUNT 5
+
+// Synchronize RGB settings and delayed persistence with either USB half.
+#define SPLIT_TRANSACTION_IDS_USER DRACULAD_RGB_SYNC
