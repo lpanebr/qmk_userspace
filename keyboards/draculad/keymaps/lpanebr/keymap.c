@@ -30,20 +30,6 @@ enum custom_keycodes {
   MY_ACUT,
 };
 
-// Tap Dance declarations
-enum {
-  TD_Q_ESC,
-  TD_C_CEDIL,
-  TD_QTS,
-};
-
-// Tap Dance definitions
-tap_dance_action_t tap_dance_actions[] = {
-  [TD_Q_ESC] = ACTION_TAP_DANCE_DOUBLE(KC_Q, KC_ESC),
-  [TD_C_CEDIL] = ACTION_TAP_DANCE_DOUBLE(KC_C, BR_CCED),
-  [TD_QTS] = ACTION_TAP_DANCE_DOUBLE(BR_QUOT, BR_DQUO),
-};
-
 enum layer_number {
   _BASE,
   _NUM,
@@ -56,6 +42,77 @@ enum layer_number {
   _SNIPS
 };
 
+// Tap Dance declarations
+enum {
+  TD_Q_ESC,
+  TD_C_CEDIL,
+  TD_QTS,
+  TD_SPC_LAYERS,
+};
+
+typedef enum {
+  SPC_LAYERS_NONE,
+  SPC_LAYERS_SINGLE_TAP,
+  SPC_LAYERS_SINGLE_HOLD,
+  SPC_LAYERS_DOUBLE_HOLD,
+  SPC_LAYERS_TRIPLE_HOLD,
+} spc_layers_state_t;
+
+static spc_layers_state_t spc_layers_state = SPC_LAYERS_NONE;
+
+void spc_layers_finished(tap_dance_state_t *state, void *user_data) {
+  if (state->count == 1) {
+    spc_layers_state = state->pressed && !state->interrupted ? SPC_LAYERS_SINGLE_HOLD : SPC_LAYERS_SINGLE_TAP;
+  } else if (state->count == 2 && state->pressed) {
+    spc_layers_state = SPC_LAYERS_DOUBLE_HOLD;
+  } else if (state->count == 3 && state->pressed) {
+    spc_layers_state = SPC_LAYERS_TRIPLE_HOLD;
+  }
+
+  switch (spc_layers_state) {
+    case SPC_LAYERS_SINGLE_TAP:
+      tap_code(KC_SPC);
+      break;
+    case SPC_LAYERS_SINGLE_HOLD:
+      layer_on(_NUM);
+      break;
+    case SPC_LAYERS_DOUBLE_HOLD:
+      layer_on(_FUNC);
+      break;
+    case SPC_LAYERS_TRIPLE_HOLD:
+      layer_on(_FUNC2);
+      break;
+    default:
+      break;
+  }
+}
+
+void spc_layers_reset(tap_dance_state_t *state, void *user_data) {
+  switch (spc_layers_state) {
+    case SPC_LAYERS_SINGLE_HOLD:
+      layer_off(_NUM);
+      break;
+    case SPC_LAYERS_DOUBLE_HOLD:
+      layer_off(_FUNC);
+      break;
+    case SPC_LAYERS_TRIPLE_HOLD:
+      layer_off(_FUNC2);
+      break;
+    default:
+      break;
+  }
+
+  spc_layers_state = SPC_LAYERS_NONE;
+}
+
+// Tap Dance definitions
+tap_dance_action_t tap_dance_actions[] = {
+  [TD_Q_ESC] = ACTION_TAP_DANCE_DOUBLE(KC_Q, KC_ESC),
+  [TD_C_CEDIL] = ACTION_TAP_DANCE_DOUBLE(KC_C, BR_CCED),
+  [TD_QTS] = ACTION_TAP_DANCE_DOUBLE(BR_QUOT, BR_DQUO),
+  [TD_SPC_LAYERS] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, spc_layers_finished, spc_layers_reset),
+};
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //    ┌───┬───────────┬───────────┬───────────────┬──────────┐   ┌─────────────┬───────────────┬───────────┬───────────┬────────────────┐
 //    │ q │     w     │     e     │       r       │    t     │   │      y      │       u       │ LT(0, i)  │     o     │       p        │
@@ -66,14 +123,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //    └───┴───────────┴───────────┴───────────────┼──────────┤   ├─────────────┼───────────────┴───────────┴───────────┴────────────────┘
 //                                                │    no    │   │     no      │
 //                    ┌───────────┬───────────────┼──────────┤   ├─────────────┼───────────────┬───────────┐
-//                    │   lgui    │ LT(_NAV, spc) │ MO(_MUS) │   │ RGUI_T(ent) │ LT(_NUM, spc) │ csag-none │
+//                    │   lgui    │ LT(_NAV, spc) │ MO(_MUS) │   │ RGUI_T(ent) │ TD(SPC layers) │ csag-none │
 //                    └───────────┴───────────────┴──────────┘   └─────────────┴───────────────┴───────────┘
 [_BASE] = LAYOUT(
   KC_Q , KC_W         , KC_E         , KC_R             , KC_T     ,     KC_Y           , KC_U             , LT(0, KC_I)  , KC_O         , KC_P          ,
   KC_A , LALT_T(KC_S) , LCTL_T(KC_D) , LSFT_T(KC_F)     , KC_G     ,     KC_H           , RSFT_T(KC_J)     , RCTL_T(KC_K) , RALT_T(KC_L) , BR_TILD       ,
   KC_Z , KC_X         , KC_C         , KC_V             , KC_B     ,     KC_N           , KC_M             , KC_COMM      , KC_DOT       , LT(0, BR_SLSH),
                                                           XXXXXXX  ,     XXXXXXX                                                                         ,
-                        KC_LGUI      , LT(_NAV, KC_SPC) , MO(_MUS) ,     RGUI_T(KC_ENT) , LT(_NUM, KC_SPC) , KC_HYPR
+                        KC_LGUI      , LT(_NAV, KC_SPC) , MO(_MUS) ,     RGUI_T(KC_ENT) , TD(TD_SPC_LAYERS) , KC_HYPR
 ),
 
 //    ┌─────────┬──────────────┬──────────────┬──────────────┬──────┐   ┌─────────┬───────────┬───────────┬───────────┬──────┐
@@ -369,7 +426,7 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     case RALT_T(KC_L):
 
     case RGUI_T(KC_ENT):
-    case LT(_NUM,KC_SPC):
+    case TD(TD_SPC_LAYERS):
     case MO(_FUNC):
     case MO(_FUNC2):
       return 300;
@@ -380,9 +437,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 
 const uint16_t PROGMEM snips_combo[] = {RSFT_T(KC_J), RCTL_T(KC_K), RALT_T(KC_L), COMBO_END};
 const uint16_t PROGMEM bracut_combo[] = {RGUI_T(KC_ENT), KC_H, COMBO_END};
-const uint16_t PROGMEM bracut2_combo[] = {LT(_NUM,KC_SPC), KC_H, COMBO_END};
+const uint16_t PROGMEM bracut2_combo[] = {TD(TD_SPC_LAYERS), KC_H, COMBO_END};
 const uint16_t PROGMEM brgrv_combo[] = {RGUI_T(KC_ENT), KC_Y, COMBO_END};
-const uint16_t PROGMEM brgrv2_combo[] = {LT(_NUM,KC_SPC), KC_Y, COMBO_END};
+const uint16_t PROGMEM brgrv2_combo[] = {TD(TD_SPC_LAYERS), KC_Y, COMBO_END};
 combo_t key_combos[COMBO_COUNT] = {
   COMBO(snips_combo, OSL(_SNIPS)),
   COMBO(bracut_combo, BR_ACUT),
