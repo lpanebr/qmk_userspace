@@ -33,14 +33,37 @@ qmk userspace-compile
 ```
 
 Ao final, deve aparecer `Build draculad:lpanebr [OK]`. O firmware gerado na
-raiz deste repositório é `draculad_lpanebr.hex`.
+raiz deste repositório é `draculad_lpanebr.hex`. Compilar só gera o arquivo.
+Para instalá-lo, grave cada metade por USB.
 
 ## Gravar as metades
 
-O Draculad usa `EE_HANDS`. O firmware é o mesmo nas duas metades, mas a
-identidade esquerda/direita é gravada na EEPROM. Conecte e coloque em modo de
-bootloader apenas a metade correspondente antes de executar o respectivo
-comando:
+As duas metades usam o mesmo firmware. Cada controladora guarda seu lado
+(esquerdo ou direito) na EEPROM com `EE_HANDS`. Se o teclado já reconhece os
+lados corretamente, siga **Atualizar o layout**.
+
+### Atualizar o layout
+
+1. Conecte a metade esquerda diretamente ao computador por USB e execute
+   o comando abaixo na raiz deste repositório.
+2. Quando aparecer `Waiting for USB serial port`, pressione o botão de reset da
+   metade conectada para entrar no bootloader. Aguarde o `avrdude` concluir
+   a gravação e a verificação.
+3. Passe o USB para a metade direita e repita os passos com o mesmo comando.
+
+```sh
+qmk flash -kb draculad -km lpanebr -bl avrdude
+```
+
+Cada execução atualiza a metade conectada por USB e preserva o lado gravado
+na EEPROM. Ao terminar, o teclado pode ser usado com o USB em qualquer lado.
+
+### Configurar ou corrigir o lado de uma controladora
+
+Use o comando correspondente ao lado físico quando a controladora for nova
+ou quando a identidade tiver sido apagada ou estiver incorreta. Siga o mesmo
+procedimento de USB e reset acima. O comando já grava o firmware e o lado na
+mesma operação.
 
 ```sh
 # Metade esquerda
@@ -49,14 +72,6 @@ qmk flash -kb draculad -km lpanebr -bl avrdude-split-left
 # Metade direita
 qmk flash -kb draculad -km lpanebr -bl avrdude-split-right
 ```
-
-Depois disso, qualquer uma das metades pode ser conectada diretamente ao
-computador.
-
-Não é necessário repetir esses comandos a cada alteração do layout: a
-identidade fica na EEPROM. Para atualizações comuns, grave o firmware
-normalmente; repita o comando `split-left` ou `split-right` se a EEPROM for
-apagada ou se for necessário corrigir a identidade de uma metade.
 
 ## Painel RGB do Omarchy
 
@@ -72,14 +87,6 @@ salvamento inclui as duas metades. O módulo usa os hooks
 e `suspend_wakeup_init_user`; novas funções nesses hooks precisam ser
 combinadas com ele.
 
-Para atualizar firmware mantendo a identidade `EE_HANDS` já configurada,
-execute o mesmo comando uma vez em cada metade:
-
-```sh
-qmk flash -kb draculad -km lpanebr -bl avrdude
-```
-
-Os comandos `avrdude-split-left` e `avrdude-split-right` acima ficam reservados
-à configuração/correção da identidade. Ambas as metades precisam do mesmo
-build, pois o módulo acrescenta uma transação split. Guardar um HEX conhecido
-antes de atualizar permite a reversão pelo bootloader normal.
+O painel usa uma transação entre as metades, por isso ambas precisam da mesma
+versão do firmware. Guardar um HEX conhecido antes de atualizar permite a
+reversão pelo bootloader normal.
