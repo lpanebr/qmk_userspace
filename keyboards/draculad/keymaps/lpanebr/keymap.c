@@ -403,7 +403,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   switch (keycode) {
     case LT(0,BR_SLSH):
-        return 85;
+        return 180;
     case LT(0,KC_I):
     case RALT_T(KC_6):
     case MY_ACUT:
